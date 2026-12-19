@@ -194,7 +194,7 @@
       else cfg = JSON.parse(localStorage.getItem("ba-bis-cfg") || "null");
     } catch (_) { cfg = null; }
     if (!cfg) { try { const r = await fetch("/__/firebase/init.json"); if (r.ok) cfg = await r.json(); } catch (_) {} }
-    if (!cfg || !cfg.apiKey || !cfg.projectId) { $("#date").replaceChildren(el("div", { class: "vuoto" }, "Inquadra il QR del sondaggio mostrato dalla band.")); throw new Error("senza band"); }
+    if (!cfg || !cfg.apiKey || !cfg.projectId) { $("#date").replaceChildren(el("div", { class: "vuoto" }, "Per votare apri il link della band (dalla sua pagina Facebook o Instagram) oppure inquadra il suo QR con la fotocamera del telefono.")); throw new Error("senza band"); }
     // app separata da quella della band: un membro che apre questa pagina non perde il suo accesso
     const app = initializeApp(cfg, "pubblico");
     db = getFirestore(app); auth = getAuth(app);

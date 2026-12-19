@@ -187,8 +187,10 @@
     // il Firebase della band arriva con il QR (?c=...); sul sito della band (…web.app) lo da' il sito stesso
     let cfg = null;
     try {
-      const c = new URLSearchParams(location.search).get("c");
-      if (c) { cfg = JSON.parse(decodeURIComponent(escape(atob(c.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((c.length + 3) % 4))))); localStorage.setItem("ba-bis-cfg", JSON.stringify(cfg)); }
+      const q = new URLSearchParams(location.search), b = q.get("b"), c = q.get("c");
+      const m = b && /^([a-z0-9-]{4,40})\.([A-Za-z0-9_-]{20,60})$/.exec(b);
+      if (m) { cfg = { projectId: m[1], apiKey: m[2], authDomain: m[1] + ".firebaseapp.com" }; localStorage.setItem("ba-bis-cfg", JSON.stringify(cfg)); }
+      else if (c) { cfg = JSON.parse(decodeURIComponent(escape(atob(c.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((c.length + 3) % 4))))); localStorage.setItem("ba-bis-cfg", JSON.stringify(cfg)); }
       else cfg = JSON.parse(localStorage.getItem("ba-bis-cfg") || "null");
     } catch (_) { cfg = null; }
     if (!cfg) { try { const r = await fetch("/__/firebase/init.json"); if (r.ok) cfg = await r.json(); } catch (_) {} }

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scegli il bis</title>
+<meta name="description" content="Vota il bis del live, prossime date e contatti della band.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  :root { --giallo: #f5e600; --nero: #0a0a0a; --grigio: #9b9b9b; --linea: #2b2b2b; --verde: #25d366; --blu: #1877f2; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--nero); color: #fff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { min-height: 100vh; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  main { max-width: 520px; margin: 0 auto; padding: 20px 18px 40px; display: grid; gap: 18px; }
+  .logo { display: block; width: min(240px, 66vw); margin: 4px auto 0; }
+  .sotto { text-align: center; color: var(--grigio); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; margin-top: -6px; }
+  h1 { font-size: clamp(26px, 8vw, 36px); line-height: 1.1; margin: 6px 0 0; text-align: center; text-transform: uppercase; letter-spacing: .02em; }
+  h1 .g { color: var(--giallo); }
+  #sondaggio { display: grid; gap: 14px; }
+  #sondaggio:empty { display: none; }
+  .intro { text-align: center; color: #ddd; margin: 0; font-size: 16px; }
+  .scelte { display: grid; gap: 10px; }
+  .scelta { width: 100%; text-align: left; padding: 16px 18px; border-radius: 16px; border: 2px solid var(--linea); background: #141414; color: #fff;
+    font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .scelta:active, .scelta.sel { border-color: var(--giallo); background: #1f1d00; }
+  .scelta .pal { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #555; flex: none; }
+  .scelta.sel .pal { border-color: var(--giallo); background: var(--giallo); }
+  .vota { width: 100%; padding: 16px; border-radius: 16px; border: 0; background: var(--giallo); color: #000; font-size: 19px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+  .vota:disabled { opacity: .45; }
+  .grazie { text-align: center; padding: 18px; border-radius: 16px; border: 2px solid var(--giallo); background: #1f1d00; }
+  .grazie b { color: var(--giallo); }
+  .barre { display: grid; gap: 10px; }
+  .barra { display: grid; gap: 4px; }
+  .barra .riga { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; }
+  .barra .riga span:last-child { color: var(--grigio); font-variant-numeric: tabular-nums; }
+  .barra .tubo { height: 12px; border-radius: 999px; background: #222; overflow: hidden; }
+  .barra .pieno { height: 100%; background: var(--giallo); border-radius: 999px; transition: width .5s; }
+  .barra.mio .riga span:first-child::after { content: " · il tuo voto"; color: var(--giallo); font-weight: 600; font-size: 13px; }
+  .vincitore { text-align: center; padding: 22px 16px; border-radius: 18px; background: var(--giallo); color: #000; }
+  .vincitore small { display: block; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .vincitore b { display: block; font-size: clamp(24px, 7vw, 32px); margin-top: 6px; text-transform: uppercase; }
+  h2 { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--giallo); margin: 8px 0 0; }
+  .date { display: grid; gap: 8px; }
+  .data { display: grid; grid-template-columns: 58px 1fr; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: #141414; border: 1px solid var(--linea); }
+  .data .gg { text-align: center; line-height: 1; }
+  .data .gg b { display: block; font-size: 26px; }
+  .data .gg span { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--giallo); font-weight: 800; }
+  .data .info b { display: block; font-size: 16px; }
+  .data .info span { color: var(--grigio); font-size: 14px; }
+  .vuoto { color: var(--grigio); text-align: center; font-size: 15px; }
+  .contatti { display: grid; gap: 10px; }
+  .contatto { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px; border-radius: 16px; color: #fff; text-decoration: none; font-weight: 800; font-size: 17px; }
+  .contatto.wa { background: var(--verde); color: #04210f; }
+  .contatto.fb { background: var(--blu); }
+  .contatto.ig { background: #c13584; }
+  .nome-band { text-align: center; font-size: clamp(28px, 9vw, 40px); font-weight: 900; color: var(--giallo); text-transform: uppercase; margin: 4px 0 0; }
+  .nota { color: #666; font-size: 12px; text-align: center; }
+  .err { color: #ff8a8a; text-align: center; font-size: 14px; }
+</style>
+</head>
+<body>
+<main id="pagina">
+  <img class="logo" id="logo" alt="" hidden>
+  <div class="nome-band" id="nomeBand" hidden></div>
+  <div class="sotto" id="sottoBand" hidden></div>
+  <div id="sondaggio"></div>
+  <section>
+    <h2>Prossime date</h2>
+    <div class="date" id="date"><div class="vuoto">Carico le date…</div></div>
+  </section>
+  <section class="contatti" id="contatti" hidden>
+    <h2>Contatti</h2>
+  </section>
+  <div class="nota">Il voto è anonimo: non raccogliamo nessun dato personale.</div>
+</main>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, collection, onSnapshot, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const $ = s => document.querySelector(s);
+  const el = (tag, attrs = {}, ...figli) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else if (k === "class") n.className = v; else n.setAttribute(k, v);
+    }
+    for (const f of figli.flat()) if (f != null && f !== false) n.append(f.nodeType ? f : String(f));
+    return n;
+  };
+  const MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
+  const GIORNI = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
+  const ricorda = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (_) { return null; } };
+
+  let db, auth, sond = null, voti = [], stopVoti = null, scelto = null, invio = false, errore = "";
+
+  function disegnaDate(lista) {
+    const box = $("#date");
+    const oggi = new Date().toISOString().slice(0, 10);
+    const future = (lista || []).filter(d => d && d.data >= oggi);
+    if (!future.length) { box.replaceChildren(el("div", { class: "vuoto" }, "Nuove date in arrivo: seguici per non perderle!")); return; }
+    box.replaceChildren(...future.map(d => {
+      const g = new Date(d.data + "T12:00:00");
+      return el("div", { class: "data" },
+        el("div", { class: "gg" }, el("b", {}, g.getDate()), el("span", {}, MESI[g.getMonth()])),
+        el("div", { class: "info" }, el("b", {}, d.titolo || "Live"),
+          el("span", {}, [GIORNI[g.getDay()] + " " + g.getDate() + " " + MESI[g.getMonth()] + (d.inizio ? " · ore " + d.inizio : ""), d.luogo].filter(Boolean).join(" · "))));
+    }));
+  }
+
+  function conteggi() {
+    const n = {}; for (const v of voti) n[v.brano] = (n[v.brano] || 0) + 1;
+    return n;
+  }
+  function barre(mio) {
+    const n = conteggi(), tot = voti.length || 0;
+    const ord = sond.candidati.slice().sort((a, b) => (n[b.id] || 0) - (n[a.id] || 0));
+    return el("div", { class: "barre" }, ord.map(c => {
+      const k = n[c.id] || 0, pc = tot ? Math.round(k * 100 / tot) : 0;
+      return el("div", { class: "barra" + (c.id === mio ? " mio" : "") },
+        el("div", { class: "riga" }, el("span", {}, c.titolo), el("span", {}, pc + "% · " + k)),
+        el("div", { class: "tubo" }, el("div", { class: "pieno", style: "width:" + pc + "%" })));
+    }));
+  }
+
+  function disegnaSondaggio() {
+    const box = $("#sondaggio");
+    const ora = Date.now();
+    if (!sond) { box.replaceChildren(); return; }
+    // appena chiuso: il bis scelto dal pubblico resta in vista per qualche ora
+    if (!sond.aperto) {
+      if (sond.vincitore && sond.chiuso && ora - sond.chiuso < 4 * 3600e3)
+        box.replaceChildren(el("div", { class: "vincitore" }, el("small", {}, "Il bis scelto da voi"), el("b", {}, sond.vincitore.titolo)));
+      else box.replaceChildren();
+      return;
+    }
+    const mio = ricorda("ba-voto-" + sond.id);
+    if (mio) {
+      const tit = (sond.candidati.find(c => c.id === mio) || {}).titolo || "";
+      box.replaceChildren(...[
+        el("h1", {}, "Grazie! ", el("span", { class: "g" }, "🎸")),
+        el("div", { class: "grazie" }, "Hai votato ", el("b", {}, tit), sond.mostraClassifica ? "" : el("div", {}, "Scoprirai il bis alla fine del live!")),
+        sond.mostraClassifica ? barre(mio) : null,
+        sond.mostraClassifica ? el("div", { class: "vuoto" }, voti.length + (voti.length === 1 ? " voto" : " voti") + " finora") : null].filter(Boolean));
+      return;
+    }
+    box.replaceChildren(...[
+      el("h1", {}, "Scegli tu ", el("span", { class: "g" }, "il bis!")),
+      el("p", { class: "intro" }, "Tocca il brano che vuoi sentire alla fine del live, poi premi Vota."),
+      el("div", { class: "scelte" }, sond.candidati.map(c => el("button", { type: "button", class: "scelta" + (scelto === c.id ? " sel" : ""), onclick: () => { scelto = c.id; errore = ""; disegnaSondaggio(); } },
+        el("span", { class: "pal" }), c.titolo))),
+      errore ? el("div", { class: "err" }, errore) : null,
+      el("button", { type: "button", class: "vota", disabled: !scelto || invio ? "disabled" : null, onclick: vota }, invio ? "Invio…" : "Vota")].filter(Boolean));
+  }
+
+  async function vota() {
+    if (!scelto || invio || !sond || !sond.aperto) return;
+    invio = true; errore = ""; disegnaSondaggio();
+    try {
+      if (!auth.currentUser) await signInAnonymously(auth);
+      const uid = auth.currentUser.uid;
+      const rif = doc(db, "sondaggi", sond.id, "voti", uid);
+      try { await setDoc(rif, { brano: scelto, t: Date.now() }); }
+      catch (e) {
+        // gia' votato da questo telefono (il voto non si cambia): leggo quale
+        const g = await getDoc(rif).catch(() => null);
+        if (g && g.exists()) { ricorda("ba-voto-" + sond.id, g.data().brano); invio = false; disegnaSondaggio(); return; }
+        throw e;
+      }
+      ricorda("ba-voto-" + sond.id, scelto);
+    } catch (e) {
+      errore = e && e.code === "auth/operation-not-allowed" ? "Il voto non è ancora attivo per questa band (manca l'accesso Anonimo in Firebase). Avvisa la band!" : "Non sono riuscito a registrare il voto: controlla la connessione e riprova.";
+    }
+    invio = false; disegnaSondaggio();
+  }
+
+  function seguiVoti() {
+    if (stopVoti) { stopVoti(); stopVoti = null; }
+    voti = [];
+    if (!sond || !sond.aperto || !sond.mostraClassifica) return;
+    stopVoti = onSnapshot(collection(db, "sondaggi", sond.id, "voti"), s => { voti = s.docs.map(d => d.data()); disegnaSondaggio(); }, () => {});
+  }
+
+  try {
+    // il Firebase della band arriva con il QR (?c=...); sul sito della band (…web.app) lo da' il sito stesso
+    let cfg = null;
+    try {
+      const c = new URLSearchParams(location.search).get("c");
+      if (c) { cfg = JSON.parse(decodeURIComponent(escape(atob(c.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((c.length + 3) % 4))))); localStorage.setItem("ba-bis-cfg", JSON.stringify(cfg)); }
+      else cfg = JSON.parse(localStorage.getItem("ba-bis-cfg") || "null");
+    } catch (_) { cfg = null; }
+    if (!cfg) { try { const r = await fetch("/__/firebase/init.json"); if (r.ok) cfg = await r.json(); } catch (_) {} }
+    if (!cfg || !cfg.apiKey || !cfg.projectId) { $("#date").replaceChildren(el("div", { class: "vuoto" }, "Inquadra il QR del sondaggio mostrato dalla band.")); throw new Error("senza band"); }
+    // app separata da quella della band: un membro che apre questa pagina non perde il suo accesso
+    const app = initializeApp(cfg, "pubblico");
+    db = getFirestore(app); auth = getAuth(app);
+    onAuthStateChanged(auth, () => {});
+    // nome, logo, colore e contatti della band (li sceglie un amministratore nell'app)
+    onSnapshot(doc(db, "pubblico", "band"), s => {
+      const b = s.exists() ? s.data() : {};
+      const https = u => typeof u === "string" && /^https:\/\//i.test(u) ? u : "";
+      if (/^#[0-9a-f]{6}$/i.test(b.colore || "")) document.documentElement.style.setProperty("--giallo", b.colore);
+      if (b.nome) document.title = b.nome + " · Scegli il bis";
+      const logo = $("#logo"), nome = $("#nomeBand"), sotto = $("#sottoBand");
+      if (typeof b.logo === "string" && b.logo.startsWith("data:image/")) { logo.src = b.logo; logo.alt = b.nome || ""; logo.hidden = false; nome.hidden = true; }
+      else { logo.hidden = true; nome.textContent = b.nome || ""; nome.hidden = !b.nome; }
+      sotto.textContent = b.sottotitolo || ""; sotto.hidden = !b.sottotitolo;
+      const link = [[https(b.whatsapp), "wa", "💬 WhatsApp"], [https(b.facebook), "fb", "👍 Seguici su Facebook"], [https(b.instagram), "ig", "📸 Seguici su Instagram"]].filter(x => x[0]);
+      const box = $("#contatti");
+      box.replaceChildren(el("h2", {}, "Contatti"), ...link.map(([u, k, t]) => el("a", { class: "contatto " + k, href: u, target: "_blank", rel: "noopener" }, t)));
+      box.hidden = !link.length; box.style.display = link.length ? "" : "none";
+    }, () => {});
+    onSnapshot(doc(db, "pubblico", "info"), s => disegnaDate(s.exists() ? s.data().date : []), () => disegnaDate([]));
+    onSnapshot(doc(db, "sondaggi", "attivo"), s => {
+      const prima = sond && sond.id;
+      sond = s.exists() ? s.data() : null;
+      if (sond && !Array.isArray(sond.candidati)) sond = null;
+      if (!sond || sond.id !== prima) scelto = null;
+      seguiVoti(); disegnaSondaggio();
+    }, () => { sond = null; disegnaSondaggio(); });
+  } catch (e) {
+    if (!(e && e.message === "senza band")) disegnaDate([]);
+  }
+</script>
+</body>
+</html>

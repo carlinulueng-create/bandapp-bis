@@ -6687,7 +6687,14 @@ const FB = { initializeApp, getAuth, onAuthStateChanged, signOut, createUserWith
           ol(["Su un telefono o tablet nuovo: installa " + APP_NOME + " dal Play Store, tocca ", b("Ho un invito"), " (chiedilo a un amministratore) e accedi con la tua email e password."],
              ["Porta le sequenze audio: dal dispositivo dove le hai già ", b("Repertorio → 📦 Sequenze → Esporta tutte"), ", poi qui ", b("Importa da file"), "."]),
           p(b("Accesso per i tablet del LIVE"), ": sui tablet usati solo per suonare entrate con il nome utente ", b("tablet"), " e la password scelta dall'amministratore (Membri della band → 📱 Accesso tablet LIVE). Si vedono solo Scalette, Repertorio e LIVE; per uscire tocca \"Tablet LIVE\" in alto a destra. Lì scegli anche il ", b("musicista di questo tablet"), ", così ogni tablet ha le sue note personali 📝."),
-          p("La versione in uso si vede in piccolo in alto a destra (", b(VERSIONE_APP), ")."))),
+          p("La versione in uso si vede in piccolo in alto a destra (", b(VERSIONE_APP), ")."),
+        sez("15 · 🌐 Versione web (iPhone e computer)",
+          p("Chi non ha Android può partecipare dal browser, gratis: ", b("dal browser si partecipa, dall'app Android si gestisce"), "."),
+          ol(["L'amministratore crea l'invito (", b("Membri della band → 🎟️ Invita con un link o un QR"), ") e lo manda su WhatsApp: nel messaggio c'è un ", b("link per iPhone e computer"), "."],
+             ["Il nuovo membro apre il link con Safari o Chrome, crea l'account con la sua email e password e scrive nome e strumento."],
+             ["Su iPhone conviene aggiungerla alla schermata Home: in Safari tocca ", b("Condividi → Aggiungi alla schermata Home"), ". Si apre come un'app."]),
+          p(b("Dal browser puoi"), ": vedere calendario, prossimi impegni, scalette, repertorio e schede tecniche; segnare e togliere le tue ", b("indisponibilità"), " (certe o dubbie); dare la tua disponibilità alle ", b("proposte di prova"), "; cambiare il tuo profilo; scrivere le tue note personali sui brani; entrare nel ", b("LIVE"), " con ", b("🔗 Unisciti al collegamento"), " e seguire testi e gobbo del tablet che guida."),
+          p(b("Si fa solo dall'app Android"), ": creare o modificare eventi, brani, testi, scalette e schede; sequenze audio e sincronizzazione dei testi; creare il collegamento del LIVE; sondaggio dei bis; archivio, cachet e fondo cassa; locandine; membri, inviti e impostazioni della band. Anche un amministratore, dal browser, usa la versione limitata.")))),
       el("p", { class: "firma" }, "Ideato e creato da ", el("b", {}, "Capozzo Roberto")),
     ]);
   }
